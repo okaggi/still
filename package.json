@@ -1,0 +1,1 @@
+{ "name": "still", "private": true, "type": "commonjs", "scripts": { "test": "node test/physics.test.js" } }

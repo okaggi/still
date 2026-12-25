@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Still: The Art of Balance</title>
+<meta name="claude:search" content="Still is a quiet rock-balancing game. Players take irregular stones from raked sand, turn them, and stack them on a boulder in a misty lake with real physics. Zen mode is endless; Height mode gives twelve stones and keeps a personal best. Also known as stone stacking, cairn building or a physics stacking puzzle.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#cfcdd0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/still.css">
+</head>
+<body class="intro">
+<canvas id="view" aria-label="A boulder in a misty lake, where your stones are stacked" role="img"></canvas>
+
+<header id="bar">
+  <button id="home" class="word" type="button" aria-label="Still, back to the opening">Still</button>
+  <div class="modes" role="group" aria-label="Mode">
+    <button id="mode-zen" type="button" aria-pressed="true">Zen</button>
+    <button id="mode-height" type="button" aria-pressed="false">Height</button>
+  </div>
+  <nav class="tools" aria-label="Controls">
+    <button id="undo" type="button" aria-label="Undo" title="Undo (U)"><svg viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11h-3"/></svg></button>
+    <button id="restart" type="button" aria-label="Begin again" title="Begin again"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.5 3.5v4h-4"/></svg></button>
+    <button id="snap" type="button" aria-label="Save a picture" title="Save a picture (P)"><svg viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13.2" r="3.3"/></svg></button>
+    <button id="sound" type="button" aria-label="Sound" aria-pressed="true" title="Sound (M)"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l4 3.5v-11L7 10z"/><path class="wave" d="M14.5 9.2a4 4 0 0 1 0 5.6M17 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="mute" d="m15 9.5 5 5m0-5-5 5"/></svg></button>
+    <button id="help" type="button" aria-label="How to play" title="How to play"><svg viewBox="0 0 24 24"><path d="M9.2 9a2.9 2.9 0 1 1 4.3 2.6c-1 .6-1.5 1.1-1.5 2.4M12 17.2v.3"/></svg></button>
+  </nav>
+</header>
+
+<div id="hint" hidden><p id="hint-text" aria-live="polite"></p><button id="skip" type="button">Skip</button></div>
+
+<section id="intro" aria-labelledby="title">
+  <h1 id="title">Still</h1>
+  <p class="sub">The art of balance</p>
+  <div class="start">
+    <button id="go-zen" type="button"><b>Zen</b><span>Endless stones, no clock</span></button>
+    <button id="go-height" type="button"><b>Height</b><span id="go-best">Twelve stones, as tall as they will stand</span></button>
+  </div>
+</section>
+
+<div id="tray" role="group" aria-label="Stones to choose from"></div>
+<p id="count" aria-live="polite"></p>
+
+<div id="turn" hidden role="group" aria-label="Turn and release the stone">
+  <button id="ccw" type="button" aria-label="Turn left" title="Turn left (Q)"><svg viewBox="0 0 24 24"><path d="M6.2 8.5A7.5 7.5 0 1 1 4.6 14M6 3.8v5h5"/></svg></button>
+  <button id="drop" type="button">Let go</button>
+  <button id="cw" type="button" aria-label="Turn right" title="Turn right (E)"><svg viewBox="0 0 24 24"><path d="M17.8 8.5A7.5 7.5 0 1 0 19.4 14M18 3.8v5h-5"/></svg></button>
+</div>
+
+<section id="end" hidden aria-live="polite">
+  <p id="end-text"></p>
+  <div><button id="end-snap" type="button">Save a picture</button><button id="end-again" type="button">Begin again</button></div>
+</section>
+
+<dialog id="photo" aria-label="Your picture">
+  <img id="photo-img" alt="Your stone sculpture on the lake">
+  <div class="row"><button id="photo-save" type="button">Download</button><button id="photo-close" type="button">Close</button></div>
+  <p id="photo-note"></p>
+</dialog>
+
+<p id="live" class="sr" aria-live="polite"></p>
+<noscript><p class="nojs">Still needs JavaScript to move its stones.</p></noscript>
+
+<script src="vendor/matter.min.js"></script>
+<script src="js/stones.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
